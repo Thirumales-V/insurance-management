@@ -44,6 +44,7 @@ const PolicyPage: React.FC = () => {
       setError('Failed to fetch data');
       console.error('Error fetching data:', err);
     } finally {
+      console.log('user:',user)
       setLoading(false);
     }
   };
@@ -161,7 +162,7 @@ const PolicyPage: React.FC = () => {
              'All policies in the system'}
           </p>
         </div>
-        {canCreatePolicy && (
+        {!user?.name.startsWith("Customer") && canCreatePolicy && (
           <button
             onClick={() => setShowForm(true)}
             className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
@@ -304,9 +305,10 @@ const PolicyPage: React.FC = () => {
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Validity
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+{!user?.name.startsWith("Customer") && (
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Actions
-              </th>
+              </th>  )}
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
@@ -330,22 +332,27 @@ const PolicyPage: React.FC = () => {
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                   {policy.validityPeriod}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                  <button
-                    onClick={() => handleEdit(policy)}
-                    className="text-indigo-600 hover:text-indigo-900 mr-4"
-                    disabled={!dataFilter.canModify(policy, user)}
-                  >
-                    Edit
-                  </button>
-                  <button
-                    onClick={() => handleDelete(policy.id)}
-                    className="text-red-600 hover:text-red-900"
-                    disabled={!dataFilter.canModify(policy, user)}
-                  >
-                    Delete
-                  </button>
-                </td>
+<td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+  {!user?.name.startsWith("Customer") && (
+    <>
+      <button
+        onClick={() => handleEdit(policy)}
+        className="text-indigo-600 hover:text-indigo-900 mr-4"
+        disabled={!dataFilter.canModify(policy, user)}
+      >
+        Edit
+      </button>
+      <button
+        onClick={() => handleDelete(policy.id)}
+        className="text-red-600 hover:text-red-900"
+        disabled={!dataFilter.canModify(policy, user)}
+      >
+        Delete
+      </button>
+    </>
+  )}
+</td>
+
               </tr>
             ))}
           </tbody>
