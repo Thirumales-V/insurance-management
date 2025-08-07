@@ -1,0 +1,182 @@
+{
+  "customers": [
+    {
+      "id": 1,
+      "name": "John  "claims": [
+    {
+      "id": 1,
+      "policyId": 1,
+      "customerId": 1,
+      "claimAmount": 5000,
+      "status": "pending",
+      "description": "Medical claim for surgery",
+      "dateCreated": "2024-12-01",
+      "userId": 3
+    },
+    {
+      "id": 2,
+      "policyId": 2,
+      "customerId": 2,
+      "claimAmount": 2500,
+      "status": "approved",
+      "description": "Car accident repair",
+      "dateCreated": "2024-11-15",
+      "userId": null
+    },
+    {
+      "id": 3,
+      "policyId": 3,
+      "customerId": 3,
+      "claimAmount": 1200,
+      "status": "pending",
+      "description": "Hospital visit claim",
+      "dateCreated": "2024-12-05",
+      "userId": 4
+    }
+  ],: "john.doe@email.com",
+      "phone": "555-1234",
+      "address": "123 Main St, Anytown, USA",
+      "userId": 3
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "email": "jane.smith@email.com",
+      "phone": "555-5678",
+      "address": "456 Oak Ave, Somewhere, USA",
+      "userId": null
+    },
+    {
+      "id": 3,
+      "name": "SriGanesh",
+      "email": "ganeshknsml@gmail.com",
+      "phone": "8074044636",
+      "address": "vizag",
+      "userId": 4
+    }
+  ],
+  "policies": [
+    {
+      "id": 1,
+      "name": "Life Insurance Premium",
+      "premiumAmount": 1200,
+      "coverageDetails": "Full life coverage up to $500,000",
+      "validityPeriod": "2024-2029",
+      "customerId": 1,
+      "agentId": 1,
+      "userId": 3
+    },
+    {
+      "id": 2,
+      "name": "Auto Insurance",
+      "premiumAmount": 800,
+      "coverageDetails": "Comprehensive auto coverage",
+      "validityPeriod": "2024-2025",
+      "customerId": 2,
+      "agentId": 2,
+      "userId": null
+    },
+    {
+      "id": 3,
+      "name": "Health Insurance",
+      "premiumAmount": 1500,
+      "coverageDetails": "Comprehensive health coverage",
+      "validityPeriod": "2024-2026",
+      "customerId": 3,
+      "agentId": 2,
+      "userId": 4
+    }
+  ],
+  "claims": [
+    {
+      "id": "1",
+      "policyId": 1,
+      "customerId": 1,
+      "claimAmount": 5000,
+      "status": "approved",
+      "description": "Medical claim for surgery",
+      "dateCreated": "2024-12-01"
+    },
+    {
+      "id": "2",
+      "policyId": 2,
+      "customerId": 2,
+      "claimAmount": 2500,
+      "status": "approved",
+      "description": "Car accident repair",
+      "dateCreated": "2024-11-15"
+    }
+  ],
+  "agents": [
+    {
+      "id": "1",
+      "name": "Alice Johnson",
+      "contactInfo": "alice@insurance.com",
+      "assignedPolicies": [
+        1
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Bob Wilson",
+      "contactInfo": "bob@insurance.com",
+      "assignedPolicies": [
+        2
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "1",
+      "customerId": 1,
+      "message": "Policy renewal reminder",
+      "type": "reminder",
+      "dateCreated": "2024-12-01"
+    },
+    {
+      "id": "2",
+      "customerId": 2,
+      "message": "Claim approved and payment processed",
+      "type": "approval",
+      "dateCreated": "2024-11-20"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@insurance.com",
+      "password": "admin123",
+      "name": "Admin User",
+      "role": "admin",
+      "createdAt": "2024-01-01",
+      "isActive": true
+    },
+    {
+      "id": 2,
+      "email": "agent@insurance.com",
+      "password": "agent123",
+      "name": "Agent Smith",
+      "role": "agent",
+      "createdAt": "2024-01-15",
+      "isActive": true
+    },
+    {
+      "id": 3,
+      "email": "customer@email.com",
+      "password": "customer123",
+      "name": "Customer John",
+      "role": "customer",
+      "createdAt": "2024-02-01",
+      "isActive": true
+    },
+    {
+      "id": "aa11",
+      "email": "ganeshknsml@gmail.com",
+      "password": "1234567890",
+      "name": "SriGanesh",
+      "role": "customer",
+      "createdAt": "2025-08-04",
+      "isActive": true
+    }
+  ]
+}
